@@ -138,6 +138,15 @@
     font-weight: 600;
 }
 
+a.contact-value {
+    text-decoration: none;
+}
+
+a.contact-value:hover,
+a.contact-value:focus-visible {
+    text-decoration: underline;
+}
+
 .connect-section {
     position: relative;
     z-index: 2;

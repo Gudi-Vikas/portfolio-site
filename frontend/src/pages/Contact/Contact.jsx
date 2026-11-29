@@ -28,7 +28,7 @@ const Contact = () => {
 
     const subject = encodeURIComponent(formData.subject);
     const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-    window.location.href = `mailto:${portfolioData.contact.email}?subject=${subject}&body=${body}`;
+    window.open(`mailto:${portfolioData.contact.email}?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
     setSubmitStatus({ type: 'success', message: 'Your email app is opening with your message ready to send.' });
     setFeedbackVisible(true);
     setIsSubmitting(false);
@@ -63,7 +63,7 @@ const Contact = () => {
               </div>
               <div className="contact-text">
                 <span className="contact-label">Email</span>
-                <span className="contact-value">{portfolioData.contact.email}</span>
+                <a className="contact-value" href={`mailto:${portfolioData.contact.email}`} target="_blank" rel="noopener noreferrer">{portfolioData.contact.email}</a>
               </div>
             </div>
           </div>
@@ -72,7 +72,7 @@ const Contact = () => {
             <h3 className="connect-title">Connect with me</h3>
             <div className="social-buttons">
               <button className="social-btn">
-                <a href={`mailto:${portfolioData.contact.email}`}>
+                <a href={`mailto:${portfolioData.contact.email}`} target="_blank" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" fill="white"/>
                 </svg>

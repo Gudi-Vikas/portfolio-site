@@ -13,6 +13,10 @@ const ProjectModal = ({ project, onClose }) => {
   const projectCompleted = project.completed || 'In progress';
   const projectRepo = project.repo || '';
   const projectDemo = project.demo || '';
+  const projectLinks = project.links || [
+    ...(projectRepo ? [{ label: 'View Repository', url: projectRepo, icon: '🐙' }] : []),
+    ...(projectDemo ? [{ label: 'View Live Demo', url: projectDemo, icon: '🔗' }] : []),
+  ];
   const projectRole = project.role || '';
   const projectHighlights = project.highlights || [];
   const showPreviousImage = () => setActiveImage((current) => (current - 1 + projectImages.length) % projectImages.length);
@@ -96,17 +100,12 @@ const ProjectModal = ({ project, onClose }) => {
               </div>
             </div>
             <div className='modal-details-section modal-links'>
-              {projectRepo && (
-                <a href={projectRepo} target='_blank' rel='noopener noreferrer' className='modal-link'>
-                  <span role='img' aria-label='repo'>🐙</span> View Repository
+              {projectLinks.map((link) => (
+                <a href={link.url} target='_blank' rel='noopener noreferrer' className='modal-link' key={link.url}>
+                  <span aria-hidden='true'>{link.icon || '🔗'}</span> {link.label}
                 </a>
-              )}
-              {projectDemo && (
-                <a href={projectDemo} target='_blank' rel='noopener noreferrer' className='modal-link'>
-                  <span role='img' aria-label='demo'>🔗</span> View Live Demo
-                </a>
-              )}
-              {!projectRepo && !projectDemo && (
+              ))}
+              {projectLinks.length === 0 && (
                 <div className='modal-no-links'>No links available for this project</div>
               )}
             </div>
