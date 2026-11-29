@@ -1,21 +1,9 @@
-import React, { useState, useRef } from 'react'
+import React, { useState } from 'react'
 import './Navbar.css'
 import { Link } from 'react-router-dom'
 
 const Navbar = () => {
-  const [showPopup, setShowPopup] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const hideTimeout = useRef();
-
-  //show popup
-  const handleEnter = () => {
-    clearTimeout(hideTimeout.current);
-    setShowPopup(true);
-  };
-  // Hide popup 
-  const handleLeave = () => {
-    hideTimeout.current = setTimeout(() => setShowPopup(false), 120);
-  };
 
   // Mobile menu handlers
   const toggleMobileMenu = () => {
@@ -33,24 +21,13 @@ const Navbar = () => {
         <Link to='/'>
           <button className='nav-button top-left'>HOME</button>
         </Link>
-        <div
-          className='profile-container'
-          onMouseEnter={handleEnter}
-          onMouseLeave={handleLeave}
-        >
-          <button className='nav-button top-right'>PROFILE</button>
-          <div className={`side-popup${showPopup ? ' show' : ''}`}
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-          >
-            <Link to='/skills'>
-              <button className='popup-option'>SKILLS</button>
-            </Link>
-            <br />
-            <Link to='/projects'>
-              <button className='popup-option'>PROJECTS</button>
-            </Link>
-          </div>
+        <div className='top-right-nav'>
+          <Link to='/skills'>
+            <button className='nav-button top-nav-button'>SKILLS</button>
+          </Link>
+          <Link to='/projects'>
+            <button className='nav-button top-nav-button'>PROJECTS</button>
+          </Link>
         </div>
         <Link to='/about'>
           <button className='nav-button bottom-left'>ABOUT</button>

@@ -3,7 +3,7 @@ import ProjectCard from '../ProjectCard/ProjectCard';
 import ProjectModal from '../ProjectModal/ProjectModal';
 import './ProjectsGrid.css';
 
-const ProjectsGrid = ({ projects, setModalOpen, fetchProjects, url }) => {
+const ProjectsGrid = ({ projects, setModalOpen }) => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   // Open modal with selected project
@@ -23,17 +23,14 @@ const ProjectsGrid = ({ projects, setModalOpen, fetchProjects, url }) => {
       <div className='projects-grid'>
         {projects.map((project, idx) => (
           <ProjectCard
-            key={project._id || idx}
-            image={`${url}${project.image}`}
-            title={project.title}
-            desc={project.description}
+            key={project.id || idx}
+            project={project}
             onSelect={() => openModal({ ...project, idx })}
           />
         ))}
       </div>
       {selectedProject && (
         <ProjectModal
-        url={url}
           project={selectedProject}
           onClose={closeModal}
         />
@@ -42,4 +39,4 @@ const ProjectsGrid = ({ projects, setModalOpen, fetchProjects, url }) => {
   );
 };
 
-export default ProjectsGrid; 
+export default ProjectsGrid;

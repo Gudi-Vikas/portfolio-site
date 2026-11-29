@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './ProjectModal.css';
 
-const ProjectModal = ({ project, onClose,url }) => {
+const ProjectModal = ({ project, onClose }) => {
   // Handle case where project might not have all properties
-  const projectImage = `${url}${project.image}` || project.src || '';
+  const projectImages = project.images?.length ? project.images : [project.image || project.src].filter(Boolean);
+  const [activeImage, setActiveImage] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const projectTitle = project.title || 'Untitled Project';
   const projectDesc = project.desc || project.description || 'No description available';
   const projectTech = project.technologies || ['React', 'Vite', 'Node.js'];
@@ -11,18 +13,62 @@ const ProjectModal = ({ project, onClose,url }) => {
   const projectCompleted = project.completed || 'In progress';
   const projectRepo = project.repo || '';
   const projectDemo = project.demo || '';
+  const projectRole = project.role || '';
+  const projectHighlights = project.highlights || [];
+  const showPreviousImage = () => setActiveImage((current) => (current - 1 + projectImages.length) % projectImages.length);
+  const showNextImage = () => setActiveImage((current) => (current + 1) % projectImages.length);
+
+  useEffect(() => {
+    const closeLightboxOnEscape = (event) => {
+      if (event.key === 'Escape') setLightboxOpen(false);
+    };
+
+    window.addEventListener('keydown', closeLightboxOnEscape);
+    return () => window.removeEventListener('keydown', closeLightboxOnEscape);
+  }, []);
 
   return (
     <div className='project-modal-overlay' onClick={onClose}>
-      <div className='project-modal' onClick={e => e.stopPropagation()}>
-        <button className='modal-close' onClick={onClose}>&times;</button>
+      <div className='project-modal' onClick={e => e.stopPropagation()} role='dialog' aria-modal='true' aria-label={`${projectTitle} project details`}>
+        <button className='modal-close' type='button' onClick={onClose} aria-label='Close project details'>&times;</button>
         <div className='modal-content'>
           <div className='modal-left'>
-            {projectImage && (
-              <img src={projectImage} alt={projectTitle} className='modal-img' />
+            {projectImages.length > 0 && (
+              <>
+                <div className='modal-image-wrap'>
+                  <img src={projectImages[activeImage]} alt={`${projectTitle} screenshot ${activeImage + 1}`} className='modal-img' />
+                  {projectImages.length > 1 && (
+                    <>
+                      <button className='modal-image-nav modal-image-prev' type='button' onClick={showPreviousImage} aria-label='Show previous image'>&larr;</button>
+                      <button className='modal-image-nav modal-image-next' type='button' onClick={showNextImage} aria-label='Show next image'>&rarr;</button>
+                    </>
+                  )}
+                  <button className='modal-fullscreen-button' type='button' onClick={() => setLightboxOpen(true)}>
+                    View full image <span aria-hidden='true'>↗</span>
+                  </button>
+                </div>
+                {projectImages.length > 1 && (
+                  <div className='modal-gallery' aria-label={`${projectTitle} screenshots`}>
+                    {projectImages.map((image, index) => (
+                      <button type='button' className={activeImage === index ? 'is-active' : ''} key={image} onClick={() => { setActiveImage(index); setLightboxOpen(false); }} aria-label={`Show screenshot ${index + 1}`}>
+                        <img src={image} alt='' />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
-            <h2 className='modal-overview-title'>Project Overview</h2>
+            <p className='modal-eyebrow'>Project case study</p>
+            <h2 className='modal-overview-title'>{projectTitle}</h2>
             <p className='modal-overview-desc'>{projectDesc}</p>
+            {projectHighlights.length > 0 && (
+              <section className='modal-highlights' aria-labelledby='project-highlights'>
+                <h3 id='project-highlights'>What I delivered</h3>
+                <ul>
+                  {projectHighlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+              </section>
+            )}
           </div>
           <div className='modal-right modal-details-card'>
             <h3 className='modal-details-title'>Project Details</h3>
@@ -36,6 +82,12 @@ const ProjectModal = ({ project, onClose,url }) => {
                 )}
               </div>
             </div>
+            {projectRole && (
+              <div className='modal-details-section'>
+                <div className='modal-details-label'>Role</div>
+                <div className='modal-role'>{projectRole}</div>
+              </div>
+            )}
             <div className='modal-details-section'>
               <div className='modal-details-label'>Timeline</div>
               <div className='modal-timeline'>
@@ -61,8 +113,22 @@ const ProjectModal = ({ project, onClose,url }) => {
           </div>
         </div>
       </div>
+      {lightboxOpen && (
+        <div className='project-lightbox' role='dialog' aria-modal='true' aria-label={`${projectTitle} full-size image`} onClick={(event) => { setLightboxOpen(false); event.stopPropagation(); }}>
+          <div className='project-lightbox-content' onClick={event => event.stopPropagation()}>
+            <img src={projectImages[activeImage]} alt={`${projectTitle} full-size screenshot ${activeImage + 1}`} />
+            {projectImages.length > 1 && (
+              <>
+                <button className='project-lightbox-nav project-lightbox-prev' type='button' onClick={showPreviousImage} aria-label='Show previous full-size image'>&larr;</button>
+                <button className='project-lightbox-nav project-lightbox-next' type='button' onClick={showNextImage} aria-label='Show next full-size image'>&rarr;</button>
+              </>
+            )}
+            <button className='project-lightbox-close' type='button' onClick={() => setLightboxOpen(false)} aria-label='Close full-size image'>&times;</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
-export default ProjectModal; 
+export default ProjectModal;

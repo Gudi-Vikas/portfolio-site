@@ -4,7 +4,7 @@ import SkillRow from '../SkillRow/SkillRow'
 
 //SkillList displays all skill categories using SkillRow.
 
-const SkillList = ({ skills, url }) => {
+const SkillList = ({ skills }) => {
   // Group skills by category
   const groupedSkills = skills.reduce((acc, skill) => {
     const category = skill.category || 'Other';
@@ -24,7 +24,6 @@ const SkillList = ({ skills, url }) => {
             key={category}
             title={category} 
             skills={categorySkills} 
-            url={url}
           />
         ))}
       </div>

@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import './Contact.css'
-import { socialMediaLogo } from '../../assets/assets'
+import { portfolioData } from '../../data/portfolioData'
 
-const Contact = ({url}) => {
+const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,37 +21,18 @@ const Contact = ({url}) => {
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus(null);
 
-    try {
-      const response = await fetch(`${url}/api/messages/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setSubmitStatus({ type: 'success', message: data.message || 'Message sent successfully!' });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        setFeedbackVisible(true);
-        setTimeout(() => setFeedbackVisible(false), 1000);
-      } else {
-        setSubmitStatus({ type: 'error', message: data.message || 'Failed to send message. Please try again.' });
-        setFeedbackVisible(true);
-        setTimeout(() => setFeedbackVisible(false), 1000);
-      }
-    } catch (error) {
-      setSubmitStatus({ type: 'error', message: 'Network error. Please check your connection and try again.' });
-    } finally {
-      setIsSubmitting(false);
-    }
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+    window.location.href = `mailto:${portfolioData.contact.email}?subject=${subject}&body=${body}`;
+    setSubmitStatus({ type: 'success', message: 'Your email app is opening with your message ready to send.' });
+    setFeedbackVisible(true);
+    setIsSubmitting(false);
+    setTimeout(() => setFeedbackVisible(false), 3000);
   };
 
   return (
@@ -70,7 +51,7 @@ const Contact = ({url}) => {
               </div>
               <div className="contact-text">
                 <span className="contact-label">Location</span>
-                <span className="contact-value">Kukatpally, Hyderabad</span>
+                <span className="contact-value">{portfolioData.contact.location}</span>
               </div>
             </div>
             
@@ -82,7 +63,7 @@ const Contact = ({url}) => {
               </div>
               <div className="contact-text">
                 <span className="contact-label">Email</span>
-                <span className="contact-value">vikasgudii@gmail.com</span>
+                <span className="contact-value">{portfolioData.contact.email}</span>
               </div>
             </div>
           </div>
@@ -91,14 +72,14 @@ const Contact = ({url}) => {
             <h3 className="connect-title">Connect with me</h3>
             <div className="social-buttons">
               <button className="social-btn">
-                <a href="mailto:vikasgudii@gmail.com" target='_blank'>
+                <a href={`mailto:${portfolioData.contact.email}`}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" fill="white"/>
                 </svg>
                 </a>
               </button>
               <button className="social-btn">
-                <a href="https://www.linkedin.com/in/vikas-gudi" target='_blank'>
+                <a href="https://www.linkedin.com/in/vikas-gudi" target='_blank' rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" fill="white"/>
                   

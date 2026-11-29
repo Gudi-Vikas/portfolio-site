@@ -42,11 +42,6 @@
     left: 0;
 }
 
-.top-right {
-    top: 0;
-    right: 0;
-}
-
 .bottom-left {
     bottom: 0;
     left: 0;
@@ -57,58 +52,20 @@
     right: 0;
 }
 
-.profile-container {
-  position: relative;
-  pointer-events: auto;
-}
-
-.side-popup {
+.top-right-nav {
     position: absolute;
-    top: 26px;
-    right: 0;
-    border-radius: 8px;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-    width: 160px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    z-index: 11;
-    background: rgba(0, 0, 0, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.side-popup.show {
-    opacity: 1;
+    top: 30px;
+    right: 25px;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     pointer-events: auto;
-    transform: none;
 }
 
-.profile-container:hover .side-popup,
-.profile-container .side-popup:hover {
-  opacity: 1;
-  transform: translateX(-180px);
-  pointer-events: auto;
-}
-
-.popup-option {
-    width: 100%;
-    padding: 4px 20px;
-    background-color: rgb(0, 0, 0);
-    cursor: pointer;
-    color: white;
-    border: 1px solid white;
-    transition: .2s;
-    animation: fadeIn 4s;
-    margin: 5px;
-    font-family: Kodchasan;
-    font-size: medium;
-    border-radius: 10px;
-}
-
-.popup-option:hover {
-    background: #444;
+.top-nav-button {
+    position: static;
+    margin: 0;
 }
 
 /* Mobile Navigation */
@@ -313,16 +270,7 @@
     padding: 8px 18px;
   }
   
-  .side-popup {
-    width: 140px;
-    top: 24px;
-  }
-  
-  .popup-option {
-    font-size: 0.9rem;
-    padding: 3px 15px;
-    margin: 4px;
-  }
+  .top-right-nav { top: 30px; right: 25px; gap: 10px; }
 }
 
 @media (max-width: 900px) {
@@ -331,16 +279,7 @@
     padding: 6px 12px;
   }
   
-  .side-popup {
-    width: 130px;
-    top: 22px;
-  }
-  
-  .popup-option {
-    font-size: 0.85rem;
-    padding: 3px 12px;
-    margin: 3px;
-  }
+  .top-right-nav { gap: 8px; }
 }
 
 @media (max-width: 600px) {
@@ -349,17 +288,7 @@
     padding: 4px 8px;
   }
   
-  .side-popup {
-    width: 120px;
-    top: 20px;
-    right: -5px;
-  }
-  
-  .popup-option {
-    font-size: 0.8rem;
-    padding: 2px 10px;
-    margin: 2px;
-  }
+  .top-right-nav { gap: 6px; }
 }
 
 /* Mobile Breakpoint - Hide Desktop, Show Mobile */

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+  <title id="title">Algo Arena event platform architecture</title>
+  <desc id="desc">Public and admin React apps connect to an Express API, which uses PostgreSQL, Redis and BullMQ workers, and private object storage.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#172033"/></linearGradient>
+    <linearGradient id="api" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#020617" flood-opacity=".35"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#94a3b8"/></marker>
+    <style>
+      .heading { fill:#f8fafc; font-family:Arial, sans-serif; font-weight:700 }
+      .label { fill:#f8fafc; font-family:Arial, sans-serif; font-weight:700; font-size:25px }
+      .detail { fill:#cbd5e1; font-family:Arial, sans-serif; font-size:17px }
+      .mini { fill:#94a3b8; font-family:Arial, sans-serif; font-size:15px; font-weight:700; letter-spacing:2px }
+      .card { stroke:#334155; stroke-width:2 }
+      .line { stroke:#94a3b8; stroke-width:3; fill:none; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1440" height="810" fill="url(#bg)"/>
+  <path d="M0 113H1440M0 700H1440" stroke="#334155" stroke-width="1" opacity=".6"/>
+  <text x="76" y="78" class="heading" font-size="38">ALGO ARENA 2026</text>
+  <text x="76" y="106" class="detail" font-size="19">Production architecture for quiz rounds and DSA coding challenges</text>
+
+  <path d="M390 290H552" class="line"/><path d="M390 516H552" class="line"/>
+  <path d="M888 404H1010" class="line"/><path d="M888 448H1010" class="line"/>
+  <path d="M1168 374V258" class="line"/><path d="M1168 478V593" class="line"/>
+  <path d="M748 540V644" class="line"/>
+
+  <g filter="url(#shadow)">
+    <rect x="90" y="205" width="300" height="170" rx="20" fill="#172554" class="card"/>
+    <rect x="90" y="431" width="300" height="170" rx="20" fill="#172554" class="card"/>
+    <rect x="552" y="312" width="336" height="238" rx="24" fill="url(#api)" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="1010" y="178" width="316" height="160" rx="20" fill="#173334" class="card"/>
+    <rect x="1010" y="408" width="316" height="160" rx="20" fill="#3a2514" class="card"/>
+    <rect x="585" y="644" width="326" height="104" rx="20" fill="#302255" class="card"/>
+  </g>
+
+  <text x="122" y="248" class="mini">PARTICIPANTS</text>
+  <text x="122" y="288" class="label">Public React App</text>
+  <text x="122" y="322" class="detail">Quiz flow · DSA contest</text>
+  <text x="122" y="347" class="detail">PIN login · Proctoring</text>
+
+  <text x="122" y="474" class="mini">EVENT OPERATIONS</text>
+  <text x="122" y="514" class="label">Admin React App</text>
+  <text x="122" y="548" class="detail">Rounds · questions · results</text>
+  <text x="122" y="573" class="detail">Problems · publishing</text>
+
+  <text x="584" y="363" class="mini" fill="#ede9fe">HTTP / API</text>
+  <text x="584" y="414" class="heading" font-size="32">Express API</text>
+  <text x="584" y="449" class="detail" fill="#ede9fe">JWT · RBAC · REST endpoints</text>
+  <text x="584" y="478" class="detail" fill="#ede9fe">Quiz and DSA modules</text>
+  <text x="584" y="507" class="detail" fill="#ede9fe">Submission orchestration</text>
+
+  <text x="1042" y="220" class="mini" fill="#99f6e4">AUTHORITATIVE DATA</text>
+  <text x="1042" y="260" class="label">PostgreSQL</text>
+  <text x="1042" y="294" class="detail">Users · rounds · problems</text>
+  <text x="1042" y="319" class="detail">Submissions · results</text>
+
+  <text x="1042" y="450" class="mini" fill="#fed7aa">ASYNC EXECUTION</text>
+  <text x="1042" y="490" class="label">Redis + BullMQ</text>
+  <text x="1042" y="524" class="detail">Generator worker · Judge worker</text>
+  <text x="1042" y="549" class="detail">Queued hidden-test submissions</text>
+
+  <text x="617" y="685" class="mini" fill="#ddd6fe">PRIVATE PACKAGES</text>
+  <text x="617" y="721" class="label">MinIO / Local Storage</text>
+</svg>

@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import './HomeContent.css'
 import { Link } from 'react-router-dom'
-import { resume } from '../../assets/assets';
+import { portfolioData } from '../../data/portfolioData';
 
 
 const HomeContent = () => {
     const [show, setShow] = useState(window.innerWidth > 892);
-    const [isNarrow, setIsNarrow] = useState(window.innerWidth < 1210);
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 892);
 
 
@@ -14,7 +13,6 @@ const HomeContent = () => {
     useEffect(() => {
         const handleResize = () => {
             setShow(window.innerWidth > 892);
-            setIsNarrow(window.innerWidth < 1210);
             setIsMobile(window.innerWidth <= 892);
         };
         window.addEventListener('resize', handleResize);
@@ -28,17 +26,17 @@ const HomeContent = () => {
             <div className="mobile-home-container">
                 <div className="mobile-content">
                     <h1 className="mobile-author">Vikas Gudi</h1>
-                    <div className="mobile-headline">Full Stack Developer & Innovator</div>
+                    <div className="mobile-headline">Software Engineer & Full-Stack Developer</div>
                     <p className="mobile-intro">
-                        I build high-performance web applications with a passion for clean code and seamless user experiences. Always learning, always building.
+                        I build reliable web platforms with React, Node.js, Express.js, and PostgreSQL.
                     </p>
-                    <p className="mobile-ml">Currently exploring Machine Learning.</p>
+                    <p className="mobile-focus">Focused on secure, scalable backend systems and polished user experiences.</p>
                     <div className="mobile-skills">
                         <span className="mobile-skill">React</span>
                         <span className="mobile-skill">Node.js</span>
                         <span className="mobile-skill">Express</span>
-                        <span className="mobile-skill">MongoDB</span>
-                        <span className="mobile-skill">Machine Learning</span>
+                        <span className="mobile-skill">PostgreSQL</span>
+                        <span className="mobile-skill">REST APIs</span>
                     </div>
 
                     <Link to='/projects'>
@@ -64,24 +62,24 @@ const HomeContent = () => {
 
                 </div>
                 <div className="hero-skills">
-                    <span>• Full-Stack Developer   •  React  <br /> • Node • MongoDB  • ML</span>
+                    <span>• Software Engineer • React <br /> • Node.js • PostgreSQL • REST APIs</span>
                 </div>
                 <div className="hero-links">
-                    <a target="_blank" href={resume}>Resume</a>
+                    <a target="_blank" rel="noopener noreferrer" href={portfolioData.resume}>Resume</a>
                     <a target="_blank" href="https://github.com/Gudi-Vikas">GitHub</a>
                     <a target="_blank" href="https://www.linkedin.com/in/vikas-gudi">linkedIn</a>
                 </div>
-                <h3>Open to interships & junior roles</h3>
+                <h3>Open to software engineering opportunities</h3>
             </div>
             <div className="about right-slide-in">
                 <>
-                    <span className="headline">Full Stack Developer & Innovator</span>
+                    <span className="headline">Software Engineer & Full-Stack Developer</span>
                     <br />
-                    I build high-performance web applications with a passion for clean code and seamless user experiences. Always learning, always building.
+                    I build production web platforms with React, Node.js, Express.js, and PostgreSQL.
                     <br /><br />
-                    Currently exploring Machine Learning.
+                    Focused on secure, scalable systems with strong user experiences.
                     <br /><br />
-                    <span className="skills">• React •  Node.js   • Express<br /> • MongoDB <br /> • Machine Learning</span>
+                    <span className="skills">• React • Node.js • Express.js<br /> • PostgreSQL • REST APIs</span>
                     <br />
                     <Link to='/projects'> <button className='explore-button'>Explore My Work</button></Link>
                 </>

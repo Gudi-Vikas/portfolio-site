@@ -1,7 +1,7 @@
 import React from 'react'
 import './SkillRow.css'
 
-const SkillRow = ({ title, skills, url }) => (
+const SkillRow = ({ title, skills }) => (
   <section className='skill-row'>
     <h2 className='row-heading'>{title} :</h2>
     <div className='skills-grid'>
@@ -12,16 +12,16 @@ const SkillRow = ({ title, skills, url }) => (
             target='_blank'
             rel='noopener noreferrer'
             className='skill-card-link'
-            key={skill._id}
+            key={skill.id}
           >
             <div className='skill-card'>
-              <img src={`${url}${skill.image}`} alt={skill.name} />
+              <img src={skill.image} alt={skill.name} />
               <p>{skill.name}</p>
             </div>
           </a>
         ) : (
-          <div className='skill-card' key={skill._id}>
-            <img src={`${url}${skill.image}`} alt={skill.name} />
+          <div className='skill-card' key={skill.id}>
+            <img src={skill.image} alt={skill.name} />
             <p>{skill.name}</p>
           </div>
         )
