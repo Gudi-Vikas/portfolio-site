@@ -3,7 +3,7 @@ import './SkillRow.css'
 
 const SkillRow = ({ title, skills }) => (
   <section className='skill-row'>
-    <h2 className='row-heading'>{title} :</h2>
+    <h2 className='row-heading'>{title}</h2>
     <div className='skills-grid'>
       {skills.map((skill) => (
         skill.link ? (

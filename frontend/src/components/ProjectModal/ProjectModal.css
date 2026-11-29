@@ -142,7 +142,7 @@
 .modal-timeline { display: grid; gap: 6px; color: #c6c6c6; font: 400 .82rem/1.45 'Kodchasan', sans-serif; }
 .modal-role { color: #d5d5d5; font: 500 .85rem/1.5 'Kodchasan', sans-serif; }
 .modal-links { display: grid; gap: 8px; }
-.modal-link { display: flex; align-items: center; gap: 9px; padding: 11px 12px; color: #f2f2f2; background: #282828; border: 1px solid #3d3d3d; border-radius: 7px; text-decoration: none; font: 500 .8rem/1.2 'Kodchasan', sans-serif; transition: background-color 160ms ease, border-color 160ms ease; }
+.modal-link { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 11px 12px; color: #f2f2f2; background: #282828; border: 1px solid #3d3d3d; border-radius: 7px; text-decoration: none; font: 500 .8rem/1.2 'Kodchasan', sans-serif; transition: background-color 160ms ease, border-color 160ms ease; }
 .modal-link:hover { background: #343434; border-color: #676767; }
 .modal-no-links { color: #a0a0a0; font: .82rem/1.5 'Kodchasan', sans-serif; }
 

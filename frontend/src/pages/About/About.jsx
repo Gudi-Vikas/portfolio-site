@@ -14,8 +14,19 @@ const About = () => {
             <h2 className="animate-left-heading">Education</h2>
             <p className="animate-left-para">Bachelor of Technology in Computer Science and Engineering, with a current aggregate of <span>88.00%</span> from <span>2024 to 2028</span></p>
             <div className="university-container animate-left-uni">
-              <img src="/universityLogo.jpg" alt="" />
-              <h4>UTTARANCHAL UNIVERSITY.</h4><br />
+              <img src="/universityLogo.jpg" alt="Uttaranchal University logo" />
+              <h4>UTTARANCHAL UNIVERSITY, DEHRADUN</h4>
+            </div>
+            <div className="education-history">
+              {portfolioData.education.slice(1).map((edu) => (
+                <div className="education-item" key={edu.degree}>
+                  <div className="education-item-top">
+                    <strong>{edu.degree}</strong>
+                    <span>{edu.score}</span>
+                  </div>
+                  <p>{edu.institution} · {edu.period}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -27,6 +38,21 @@ const About = () => {
               My recent work includes a multi-tenant B2B invoicing and accounting platform with tenant isolation, RBAC, and transaction-safe ledger workflows, as well as Algo Arena, a coding-contest platform with asynchronous code judging.<br />
               I also enjoy solving data-structures and algorithms problems, collaborating on technical events through UUCSC, and continuously improving the way software is built and delivered.
             </p>
+            <a
+              className="problem-solving-box"
+              href={portfolioData.problemSolving.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="problem-solving-header">
+                <span className="problem-solving-label">Problem Solving · LeetCode</span>
+                <span className="problem-solving-total">{portfolioData.problemSolving.total} solved ↗</span>
+              </div>
+              <div className="problem-solving-meta">
+                <span>{portfolioData.problemSolving.breakdown}</span>
+                <span>{portfolioData.problemSolving.streak}</span>
+              </div>
+            </a>
             <div className="right-top-button-container">
               <button className="resume-download animate-btn-1"><a target='_blank' rel='noopener noreferrer' href={portfolioData.resume}>Download Resume</a></button>
               <button className="resume-download animate-btn-2" onClick={() => navigate("/contact")} >Get in Touch </button>

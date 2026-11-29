@@ -127,7 +127,7 @@ const HomeContent = () => {
                 <div className="hero-links">
                     <a target="_blank" rel="noopener noreferrer" href={portfolioData.resume}>Resume</a>
                     <a target="_blank" rel="noopener noreferrer" href="https://github.com/Gudi-Vikas">GitHub</a>
-                    <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/vikas-gudi">linkedIn</a>
+                    <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/vikas-gudi">LinkedIn</a>
                     <a target="_blank" rel="noopener noreferrer" href="https://leetcode.com/u/retryForever/">LeetCode</a>
                 </div>
                 <h3>Open to software engineering opportunities</h3>

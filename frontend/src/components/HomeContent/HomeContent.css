@@ -4,18 +4,20 @@
     position: absolute;
     left: 60px;
     top:25%;
-    width: 350px;
+    width: 385px;
+    max-width: calc(100vw - 120px);
     pointer-events: all;
     color: #eaeaf4;
     font-size: 1.08rem;
     background: rgba(23, 23, 158, 0);
     border-radius: 18px;
     box-shadow: 0 0px 1px #d0d0df;
-    padding: 30px;
+    padding: 26px;
     backdrop-filter: blur(2px);
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 28px;
+    box-sizing: border-box;
 }
 
 .left-hero h3{
@@ -46,13 +48,18 @@
 
 .hero-links{
   display: flex;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: center;
+  width: 100%;
 }
 .hero-links a{
   border: 1px solid rgb(183, 181, 181);
-  padding: 8px 10px;
+  padding: 7px 10px;
   border-radius: 10px;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  white-space: nowrap;
   transition: all .3s ease;
 }
 .hero-links a:hover{

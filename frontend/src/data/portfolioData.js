@@ -1,4 +1,3 @@
-import instagramLogo from '../assets/images/instagram.png';
 import linkedInLogo from '../assets/images/linkedIn.png';
 import gmailLogo from '../assets/images/gmail.png';
 import githubWhiteLogo from '../assets/images/github-white.png';
@@ -52,20 +51,49 @@ export const portfolioData = {
   contact: {
     location: 'Kukatpally, Hyderabad',
     email: 'vikasgudii@gmail.com',
+    github: 'https://github.com/Gudi-Vikas',
+    linkedin: 'https://www.linkedin.com/in/vikas-gudi',
+    leetcode: 'https://leetcode.com/u/retryForever/',
   },
   resume,
   socialMedia: [
-    { name: 'Instagram', logo: instagramLogo, link: 'https://www.instagram.com/vikas_gudi' },
-    { name: 'LinkedIn', logo: linkedInLogo, link: 'https://www.linkedin.com/in/vikas-gudi' },
-    { name: 'Email', logo: gmailLogo, link: 'mailto:vikasgudii@gmail.com' },
     { name: 'GitHub', logo: githubWhiteLogo, link: 'https://github.com/Gudi-Vikas' },
+    { name: 'LinkedIn', logo: linkedInLogo, link: 'https://www.linkedin.com/in/vikas-gudi' },
+    { name: 'LeetCode', logo: 'https://cdn.simpleicons.org/leetcode/FFA116', link: 'https://leetcode.com/u/retryForever/' },
+    { name: 'Email', logo: gmailLogo, link: 'mailto:vikasgudii@gmail.com' },
   ],
   proofPoints: [
     { value: '~200', label: 'live event participants' },
     { value: '0', label: 'reported platform errors' },
     { value: '14', label: 'RLS-protected tenant tables' },
-    { value: '250+', label: 'LeetCode problems solved' },
+    { value: '268+', label: 'LeetCode problems solved' },
   ],
+  education: [
+    {
+      degree: 'B.Tech, Computer Science and Engineering',
+      institution: 'Uttaranchal University, Dehradun',
+      period: '2024 - 2028',
+      score: '88.00% aggregate',
+    },
+    {
+      degree: 'Senior Secondary (Class XII)',
+      institution: 'Narayana Group of Institutions',
+      period: '2024',
+      score: '96.10%',
+    },
+    {
+      degree: 'Secondary (Class X)',
+      institution: 'Narayana E Techno School, Hyderabad',
+      period: '2022',
+      score: '98.00%',
+    },
+  ],
+  problemSolving: {
+    total: '268+',
+    breakdown: '123 Easy · 133 Medium · 12 Hard',
+    streak: '193 active days · 103-day max streak',
+    url: 'https://leetcode.com/u/retryForever/',
+  },
   experience: {
     organization: 'Uttaranchal University Computer Science Club (UUCSC)',
     title: 'Technical Associate & Algo Arena Event Lead',
@@ -107,6 +135,7 @@ export const portfolioData = {
 
     { id: 'postgresql', category: 'Databases & Backend', name: 'PostgreSQL', image: devicon('postgresql'), link: 'https://www.postgresql.org/' },
     { id: 'mongodb', category: 'Databases & Backend', name: 'MongoDB', image: devicon('mongodb'), link: 'https://www.mongodb.com/' },
+    { id: 'sql', category: 'Databases & Backend', name: 'SQL', image: conceptIcon('database-outline'), link: 'https://en.wikipedia.org/wiki/SQL' },
     { id: 'rest', category: 'Databases & Backend', name: 'REST APIs', image: restApiLogo, link: 'https://developer.mozilla.org/en-US/docs/Glossary/REST' },
     { id: 'jwt', category: 'Databases & Backend', name: 'JWT', image: jwtLogo, link: 'https://jwt.io/' },
     { id: 'rbac', category: 'Databases & Backend', name: 'RBAC', image: rbacLogo, link: 'https://en.wikipedia.org/wiki/Role-based_access_control' },
@@ -115,6 +144,8 @@ export const portfolioData = {
     { id: 'docker', category: 'Tools & Technologies', name: 'Docker', image: devicon('docker'), link: 'https://www.docker.com/' },
     { id: 'redis', category: 'Tools & Technologies', name: 'Redis', image: devicon('redis'), link: 'https://redis.io/' },
     { id: 'bullmq', category: 'Tools & Technologies', name: 'BullMQ', image: bullMqLogo, link: 'https://docs.bullmq.io/' },
+    { id: 'socketio', category: 'Tools & Technologies', name: 'Socket.IO', image: 'https://cdn.simpleicons.org/socketdotio/ffffff', link: 'https://socket.io/' },
+    { id: 'minio', category: 'Tools & Technologies', name: 'MinIO', image: 'https://cdn.simpleicons.org/minio/C72E49', link: 'https://min.io/' },
     { id: 'git', category: 'Tools & Technologies', name: 'Git', image: devicon('git'), link: 'https://git-scm.com/' },
     { id: 'postman', category: 'Tools & Technologies', name: 'Postman', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg', link: 'https://www.postman.com/' },
     { id: 'autocannon', category: 'Tools & Technologies', name: 'Autocannon', image: 'https://raw.githubusercontent.com/mcollina/autocannon/master/autocannon-logo-icon-1000px.png', link: 'https://github.com/mcollina/autocannon' },
@@ -150,13 +181,14 @@ export const portfolioData = {
       role: 'Event Lead & Full-Stack Developer',
       highlights: [
         'Built the quiz and DSA competition platform from scratch, including an admin workflow for rounds, questions, problems, and results.',
+        'Implemented custom code execution and judging with LocalExecutor, supporting submissions in C, C++, Java, JavaScript/Node.js, and Python.',
         'Ran the production experience for around 200 participants, with a PIN-protected quiz flow, timed rounds, and hidden-test code evaluation.',
         'Improved the registration experience and drove participation from roughly 60 to around 200 through sponsor outreach, promotional videos, refreshments, and event marketing.',
         'Owned end-to-end delivery: event branding, sponsor collaboration, technical infrastructure, participant experience, and on-ground execution.',
         'Source available on request.'
       ],
       decisions: [
-        { title: 'Asynchronous judging', detail: 'Queued submissions through BullMQ and Redis so code evaluation did not block the participant experience.' },
+        { title: 'Asynchronous judging', detail: 'Queued submissions through BullMQ and Redis for LocalExecutor evaluation and PostgreSQL tracking so code judging did not block participants.' },
         { title: 'Reliable event-day flow', detail: 'Used timed, PIN-protected quiz rounds and hidden-test evaluation to keep the competition controlled and fair.' },
       ],
       technologies: ['React', 'Node.js', 'Express.js', 'PostgreSQL', 'Redis', 'BullMQ', 'Docker', 'MinIO'],
@@ -196,7 +228,7 @@ export const portfolioData = {
         { title: 'Financial integrity', detail: 'An immutable double-entry ledger, database constraints, and row locking make transaction workflows safe under concurrent requests.' },
         { title: 'Payment resilience', detail: 'HMAC-SHA256 webhook verification and idempotent processing prevent duplicate payment events from changing financial state twice.' },
       ],
-      technologies: ['React', 'Vite', 'Node.js', 'Express.js', 'PostgreSQL', 'Row-Level Security', 'Socket.IO', 'Razorpay Route', 'JWT', 'Docker'],
+      technologies: ['React', 'Vite', 'Node.js', 'Express.js', 'PostgreSQL', 'Row-Level Security', 'RBAC', 'Socket.IO', 'Razorpay Route', 'JWT', 'Docker'],
       started: '2026',
       completed: 'In development',
       links: [
@@ -225,6 +257,10 @@ export const portfolioData = {
         'Created subject-based test-series flows with authenticated access and performance reporting.',
         'Developed an admin dashboard for user statistics, user activity, test history, and news/content management.',
         'Implemented secure API authentication and connected cloud-based media storage and payment-ready backend services.'
+      ],
+      decisions: [
+        { title: 'Role-scoped access & auth', detail: 'Protected student test series, results, and dedicated admin content management routes using JWT authentication.' },
+        { title: 'State, media & payments', detail: 'Managed test and progress state with Redux Toolkit alongside Cloudinary media delivery and Stripe payment integration.' },
       ],
       technologies: ['React', 'React Router', 'Redux Toolkit', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Cloudinary', 'Stripe'],
       started: '2025',

@@ -17,7 +17,7 @@ const SkillList = ({ skills }) => {
 
   return (
     <>
-      <h1 className='skills-heading'>Skills:</h1>
+      <h1 className='skills-heading'>Skills</h1>
       <div className='all-skills'>
         {Object.entries(groupedSkills).map(([category, categorySkills]) => (
           <SkillRow 

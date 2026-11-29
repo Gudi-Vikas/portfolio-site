@@ -14,8 +14,8 @@ const ProjectModal = ({ project, onClose }) => {
   const projectRepo = project.repo || '';
   const projectDemo = project.demo || '';
   const projectLinks = project.links || [
-    ...(projectRepo ? [{ label: 'View Repository', url: projectRepo, icon: '🐙' }] : []),
-    ...(projectDemo ? [{ label: 'View Live Demo', url: projectDemo, icon: '🔗' }] : []),
+    ...(projectRepo ? [{ label: 'View Repository', url: projectRepo }] : []),
+    ...(projectDemo ? [{ label: 'View Live Demo', url: projectDemo }] : []),
   ];
   const projectRole = project.role || '';
   const projectHighlights = project.highlights || [];
@@ -116,11 +116,12 @@ const ProjectModal = ({ project, onClose }) => {
             <div className='modal-details-section modal-links'>
               {projectLinks.map((link) => (
                 <a href={link.url} target='_blank' rel='noopener noreferrer' className='modal-link' key={link.url}>
-                  <span aria-hidden='true'>{link.icon || '🔗'}</span> {link.label}
+                  <span>{link.label}</span>
+                  <span aria-hidden='true'>↗</span>
                 </a>
               ))}
               {projectLinks.length === 0 && (
-                <div className='modal-no-links'>No links available for this project</div>
+                <div className='modal-no-links'>Private repository (available upon request)</div>
               )}
             </div>
           </div>
