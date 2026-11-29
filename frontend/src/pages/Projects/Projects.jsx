@@ -10,7 +10,7 @@ const Projects = () => {
     <>
       <div className={`projects-page${modalOpen ? ' modal-open' : ''}`}>
         <h1 className='projects-title'>Projects</h1>
-        <p className='projects-subtitle'>A selection of my favorite web projects, built with modern tools and a passion for clean design.</p>
+        <p className='projects-subtitle'>Production-oriented full-stack systems built around secure data boundaries, asynchronous workflows, and real users.</p>
         <ProjectsGrid 
           projects={portfolioData.projects}
           setModalOpen={setModalOpen} 

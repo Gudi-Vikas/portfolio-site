@@ -1,9 +1,19 @@
 import React, { useState } from 'react'
 import './Navbar.css'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+
+const mobileNavItems = [
+  { to: '/', label: 'Home' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
+];
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   // Mobile menu handlers
   const toggleMobileMenu = () => {
@@ -27,6 +37,9 @@ const Navbar = () => {
           </Link>
           <Link to='/projects'>
             <button className='nav-button top-nav-button'>PROJECTS</button>
+          </Link>
+          <Link to='/experience'>
+            <button className='nav-button top-nav-button'>EXPERIENCE</button>
           </Link>
         </div>
         <Link to='/about'>
@@ -59,30 +72,20 @@ const Navbar = () => {
             </div>
             
             <nav className="mobile-menu-nav">
-              <Link to='/' onClick={closeMobileMenu} className="mobile-menu-item">
-                <span className="mobile-menu-icon">🏠</span>
-                <span className="mobile-menu-text">Home</span>
-              </Link>
-              
-              <Link to='/skills' onClick={closeMobileMenu} className="mobile-menu-item">
-                <span className="mobile-menu-icon">⚡</span>
-                <span className="mobile-menu-text">Skills</span>
-              </Link>
-              
-              <Link to='/projects' onClick={closeMobileMenu} className="mobile-menu-item">
-                <span className="mobile-menu-icon">💼</span>
-                <span className="mobile-menu-text">Projects</span>
-              </Link>
-              
-              <Link to='/about' onClick={closeMobileMenu} className="mobile-menu-item">
-                <span className="mobile-menu-icon">👤</span>
-                <span className="mobile-menu-text">About</span>
-              </Link>
-              
-              <Link to='/contact' onClick={closeMobileMenu} className="mobile-menu-item">
-                <span className="mobile-menu-icon">📧</span>
-                <span className="mobile-menu-text">Contact</span>
-              </Link>
+              {mobileNavItems.map((item) => {
+                const isActive = pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={closeMobileMenu}
+                    className={`mobile-menu-item${isActive ? ' active' : ''}`}
+                  >
+                    <span className="mobile-menu-text">{item.label}</span>
+                    <span className="mobile-menu-arrow" aria-hidden="true">→</span>
+                  </Link>
+                );
+              })}
             </nav>
           </div>
         </div>

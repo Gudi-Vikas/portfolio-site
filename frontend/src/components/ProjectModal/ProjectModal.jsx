@@ -19,6 +19,7 @@ const ProjectModal = ({ project, onClose }) => {
   ];
   const projectRole = project.role || '';
   const projectHighlights = project.highlights || [];
+  const projectDecisions = project.decisions || [];
   const showPreviousImage = () => setActiveImage((current) => (current - 1 + projectImages.length) % projectImages.length);
   const showNextImage = () => setActiveImage((current) => (current + 1) % projectImages.length);
 
@@ -71,6 +72,19 @@ const ProjectModal = ({ project, onClose }) => {
                 <ul>
                   {projectHighlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                 </ul>
+              </section>
+            )}
+            {projectDecisions.length > 0 && (
+              <section className='modal-decisions' aria-labelledby='engineering-decisions'>
+                <h3 id='engineering-decisions'>Engineering decisions</h3>
+                <dl>
+                  {projectDecisions.map((decision) => (
+                    <div key={decision.title}>
+                      <dt>{decision.title}</dt>
+                      <dd>{decision.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
               </section>
             )}
           </div>

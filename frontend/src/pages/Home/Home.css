@@ -4,3 +4,13 @@
     background-color: black;
     overflow: hidden;
 }
+
+@media (max-width: 600px) {
+    .home-container {
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: visible;
+        background-color: #050609;
+    }
+}

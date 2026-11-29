@@ -113,6 +113,13 @@
 .modal-highlights li { position: relative; padding-left: 20px; color: #c3c3c3; font: 400 .86rem/1.65 'Kodchasan', sans-serif; }
 .modal-highlights li::before { position: absolute; left: 0; color: #fff; content: '↗'; }
 
+.modal-decisions { margin-top: 28px; }
+.modal-decisions h3 { margin: 0 0 13px; color: #f4f4f4; font: 600 1rem/1.3 'Outfit', sans-serif; }
+.modal-decisions dl { display: grid; gap: 13px; margin: 0; }
+.modal-decisions dl > div { padding: 13px; background: #1e1e1e; border: 1px solid #303030; border-radius: 8px; }
+.modal-decisions dt { color: #f0f0f0; font: 600 .84rem/1.35 'Outfit', sans-serif; }
+.modal-decisions dd { margin: 5px 0 0; color: #b9b9b9; font: 400 .8rem/1.6 'Kodchasan', sans-serif; }
+
 .modal-right.modal-details-card {
   align-self: start;
   padding: 24px;

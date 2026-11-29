@@ -16,3 +16,11 @@
 .home-foreground-container li {
   pointer-events: all; 
 }
+
+@media (max-width: 600px) {
+  .home-foreground-container {
+    position: relative;
+    height: auto;
+    min-height: 100dvh;
+  }
+}

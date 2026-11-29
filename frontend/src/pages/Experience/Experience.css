@@ -1,0 +1,38 @@
+.experience-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 110px 24px 64px;
+  color: #f5f5f5;
+  background: radial-gradient(circle at 78% 16%, #09264c 0, #000 45%);
+  box-sizing: border-box;
+}
+
+.experience-card {
+  width: min(760px, 100%);
+  padding: clamp(28px, 5vw, 54px);
+  background: rgba(25, 25, 28, .82);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+  font-family: 'Kodchasan', sans-serif;
+}
+
+.experience-eyebrow { margin: 0 0 12px; color: #b8f3fd; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.experience-card h1 { margin: 0; font: 600 clamp(1.9rem, 5vw, 3rem)/1.15 'Outfit', sans-serif; }
+.experience-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 26px; color: #b9c4d2; font-size: .85rem; }
+.experience-summary { margin: 0; color: #e0e0e0; font-size: 1rem; line-height: 1.8; }
+.experience-card h2 { margin: 34px 0 16px; font: 600 1.2rem/1.25 'Outfit', sans-serif; }
+.experience-highlights { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.experience-highlights li { position: relative; padding-left: 23px; color: #cdd1d8; font-size: .9rem; line-height: 1.7; }
+.experience-highlights li::before { position: absolute; left: 0; color: #b8f3fd; content: '↗'; }
+.experience-strengths { margin-top: 42px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.experience-strengths .experience-eyebrow { margin-bottom: 9px; }
+.experience-strengths h2 { margin: 0 0 18px; }
+.experience-strength-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.experience-strength-grid article { padding: 17px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(184, 243, 253, .14); border-radius: 10px; }
+.experience-strength-grid h3 { margin: 0; color: #b8f3fd; font: 600 .92rem/1.35 'Outfit', sans-serif; }
+.experience-strength-grid p { margin: 9px 0 0; color: #cdd1d8; font-size: .79rem; line-height: 1.65; }
+.experience-link { display: inline-flex; gap: 8px; margin-top: 34px; padding: 12px 16px; color: #0d1521; background: #b8f3fd; border-radius: 8px; font-size: .86rem; font-weight: 700; text-decoration: none; transition: transform .2s ease, background-color .2s ease; }
+.experience-link:hover { background: #fff; transform: translateY(-2px); }
+@media (max-width: 660px) { .experience-strength-grid { grid-template-columns: 1fr; } }

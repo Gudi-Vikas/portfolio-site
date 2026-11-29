@@ -6,6 +6,7 @@ import Contact from './pages/Contact/Contact'
 import About from './pages/About/About'
 import Projects from './pages/Projects/Projects'
 import Skills from './pages/Skills/Skills'
+import Experience from './pages/Experience/Experience'
 import Footer from './components/Footer/Footer'
 
 
@@ -19,6 +20,7 @@ const App = () => {
         <Route path='/about' element={<About />} />
         <Route path='/projects' element={<Projects />} />
         <Route path='/skills' element={<Skills />} />
+        <Route path='/experience' element={<Experience />} />
       </Routes>
       <Footer />
     </div>

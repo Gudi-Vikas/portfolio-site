@@ -60,6 +60,39 @@ export const portfolioData = {
     { name: 'Email', logo: gmailLogo, link: 'mailto:vikasgudii@gmail.com' },
     { name: 'GitHub', logo: githubWhiteLogo, link: 'https://github.com/Gudi-Vikas' },
   ],
+  proofPoints: [
+    { value: '~200', label: 'live event participants' },
+    { value: '0', label: 'reported platform errors' },
+    { value: '14', label: 'RLS-protected tenant tables' },
+    { value: '250+', label: 'LeetCode problems solved' },
+  ],
+  experience: {
+    organization: 'Uttaranchal University Computer Science Club (UUCSC)',
+    title: 'Technical Associate & Algo Arena Event Lead',
+    period: 'Feb 2025 - Present',
+    summary: 'I lead the technical and on-ground delivery of Algo Arena, combining full-stack development with participant operations, volunteer coordination, sponsor outreach, and live event execution.',
+    highlights: [
+      'Planned and ran the live event, coordinating registrations, promotion, volunteers, lab logistics, timelines, and participant support.',
+      'Built and operated the event platform for timed quiz rounds and DSA coding challenges.',
+      'Connected the club registration website, event platform, and on-site workflow into one participant journey.',
+      'Helped grow participation from roughly 60 to around 200 through sponsor outreach, promotional work, and event marketing.',
+      'Led a team for a flagship university event, coordinating people, timelines, and on-ground execution.',
+    ],
+    strengths: [
+      {
+        title: 'End-to-end engineering',
+        detail: 'I work beyond the interface - from secure backend workflows and database design to payments and asynchronous processing.',
+      },
+      {
+        title: 'Delivery under real constraints',
+        detail: 'I have operated software for a live event with around 200 participants and zero reported platform errors.',
+      },
+      {
+        title: 'Ownership with collaboration',
+        detail: 'I pair technical delivery with event operations, team leadership, volunteers, sponsors, and participant experience.',
+      },
+    ],
+  },
   skills: [
     { id: 'cplusplus', category: 'Programming Languages', name: 'C++', image: devicon('cplusplus'), link: 'https://isocpp.org/' },
     { id: 'javascript', category: 'Programming Languages', name: 'JavaScript', image: devicon('javascript'), link: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript' },
@@ -119,12 +152,57 @@ export const portfolioData = {
         'Built the quiz and DSA competition platform from scratch, including an admin workflow for rounds, questions, problems, and results.',
         'Ran the production experience for around 200 participants, with a PIN-protected quiz flow, timed rounds, and hidden-test code evaluation.',
         'Improved the registration experience and drove participation from roughly 60 to around 200 through sponsor outreach, promotional videos, refreshments, and event marketing.',
-        'Owned end-to-end delivery: event branding, sponsor collaboration, technical infrastructure, participant experience, and on-ground execution.'
-        ,'Repo will be provided on request.'
+        'Owned end-to-end delivery: event branding, sponsor collaboration, technical infrastructure, participant experience, and on-ground execution.',
+        'Source available on request.'
+      ],
+      decisions: [
+        { title: 'Asynchronous judging', detail: 'Queued submissions through BullMQ and Redis so code evaluation did not block the participant experience.' },
+        { title: 'Reliable event-day flow', detail: 'Used timed, PIN-protected quiz rounds and hidden-test evaluation to keep the competition controlled and fair.' },
       ],
       technologies: ['React', 'Node.js', 'Express.js', 'PostgreSQL', 'Redis', 'BullMQ', 'Docker', 'MinIO'],
       started: '2026',
       completed: 'Algo Arena 2026',
+      links: [
+        { label: 'Visit UUCSC', url: 'https://uucsc.in' },
+        { label: 'Visit Algo Arena', url: 'https://algoarena.uucsc.in' },
+      ],
+    }, {
+      id: 'invoice-management-system',
+      title: 'Ultrakey Invoice SaaS Platform',
+      image: invoiceDashboardImage,
+      images: [
+        invoiceDashboardImage,
+        invoiceCustomersImage,
+        invoiceCreateImage,
+        invoicePreviewImage,
+        invoiceDetailsImage,
+        invoicePaymentsImage,
+        invoiceAnalyticsImage,
+        invoiceSettingsImage,
+        invoiceProductsImage,
+        invoiceProfileImage,
+        invoiceTeamImage,
+      ],
+      description: 'A multi-tenant B2B invoicing and quotation platform for creating, sharing, collecting, and accounting for payments. It combines tenant workspaces, a client portal, Razorpay-powered payment flows, a double-entry ledger, and a separate platform-admin control plane.',
+      role: 'Full-Stack Developer',
+      highlights: [
+        'Designed database-enforced tenant isolation with PostgreSQL Row-Level Security across 14 tenant-scoped tables and transaction-scoped tenant context.',
+        'Built the invoice and quotation lifecycle: line-item creation, GST calculations, secure magic-link sharing, PDF generation, email delivery, and quote-to-invoice conversion.',
+        'Integrated Razorpay Checkout and Route for online collections, vendor-linked split payments, OAuth onboarding, verified webhooks, and idempotent event processing.',
+        'Implemented immutable double-entry accounting, real-time Socket.IO notifications, workspace/team roles, subscription limits, and a separate master-admin panel for tenants, plans, and billing.'
+      ],
+      decisions: [
+        { title: 'Database-enforced isolation', detail: 'PostgreSQL Row-Level Security and transaction-scoped tenant context prevent cross-tenant access at the data layer.' },
+        { title: 'Financial integrity', detail: 'An immutable double-entry ledger, database constraints, and row locking make transaction workflows safe under concurrent requests.' },
+        { title: 'Payment resilience', detail: 'HMAC-SHA256 webhook verification and idempotent processing prevent duplicate payment events from changing financial state twice.' },
+      ],
+      technologies: ['React', 'Vite', 'Node.js', 'Express.js', 'PostgreSQL', 'Row-Level Security', 'Socket.IO', 'Razorpay Route', 'JWT', 'Docker'],
+      started: '2026',
+      completed: 'In development',
+      links: [
+        { label: 'View Live App', url: 'https://ultrakeyinvoice.vercel.app/' },
+        { label: 'View Admin Panel', url: 'https://adminultrakeyinvoice.vercel.app/' },
+      ],
     }, {
       id: 'test-exam-preparation',
       title: 'Test & Exam Preparation Platform',
@@ -151,38 +229,6 @@ export const portfolioData = {
       technologies: ['React', 'React Router', 'Redux Toolkit', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Cloudinary', 'Stripe'],
       started: '2025',
       completed: '2026',
-    }, {
-      id: 'invoice-management-system',
-      title: 'Ultrakey Invoice SaaS Platform',
-      image: invoiceDashboardImage,
-      images: [
-        invoiceDashboardImage,
-        invoiceCustomersImage,
-        invoiceCreateImage,
-        invoicePreviewImage,
-        invoiceDetailsImage,
-        invoicePaymentsImage,
-        invoiceAnalyticsImage,
-        invoiceSettingsImage,
-        invoiceProductsImage,
-        invoiceProfileImage,
-        invoiceTeamImage,
-      ],
-      description: 'A multi-tenant B2B invoicing and quotation platform for creating, sharing, collecting, and accounting for payments. It combines tenant workspaces, a client portal, Razorpay-powered payment flows, a double-entry ledger, and a separate platform-admin control plane.',
-      role: 'Full-Stack Developer',
-      highlights: [
-        'Designed database-enforced tenant isolation with PostgreSQL Row-Level Security across 14 tenant-scoped tables and transaction-scoped tenant context.',
-        'Built the invoice and quotation lifecycle: line-item creation, GST calculations, secure magic-link sharing, PDF generation, email delivery, and quote-to-invoice conversion.',
-        'Integrated Razorpay Checkout and Route for online collections, vendor-linked split payments, OAuth onboarding, verified webhooks, and idempotent event processing.',
-        'Implemented immutable double-entry accounting, real-time Socket.IO notifications, workspace/team roles, subscription limits, and a separate master-admin panel for tenants, plans, and billing.'
-      ],
-      technologies: ['React', 'Vite', 'Node.js', 'Express.js', 'PostgreSQL', 'Row-Level Security', 'Socket.IO', 'Razorpay Route', 'JWT', 'Docker'],
-      started: '2026',
-      completed: 'In development',
-      links: [
-        { label: 'View Live App', url: 'https://ultrakeyinvoice.vercel.app/' },
-        { label: 'View Admin Panel', url: 'https://adminultrakeyinvoice.vercel.app/' },
-      ],
     }
   ]
 };
