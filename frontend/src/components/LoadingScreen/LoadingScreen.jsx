@@ -26,7 +26,7 @@ const LoadingScreen = ({ onLoadingComplete }) => {
   if (!isVisible) return null;
 
   return (
-    <div className={`vlogo-loading-screen${isFadingOut ? ' fade-out' : ''}`}>
+    <div className={`vlogo-loading-screen${isFadingOut ? ' fade-out' : ''}`} aria-hidden="true">
       <div className="vlogo-loading-content">
         <div className="vlogo-loader premium-loader">
           <svg width="90" height="90" viewBox="0 0 90 90">

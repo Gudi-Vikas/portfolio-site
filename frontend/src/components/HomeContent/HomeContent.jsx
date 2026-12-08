@@ -115,7 +115,7 @@ const HomeContent = () => {
             <div className="left-slide-in left-hero">
                 <div className="hero-author-img">
                     <div className="hero-details ">
-                        <img src="/author.png" alt="" />
+                        <img src="/author.png" alt="Vikas Gudi — Software Engineer & Full-Stack Developer" />
                         <h1>VIKAS<br />GUDI</h1>
                     </div>
 
@@ -134,7 +134,7 @@ const HomeContent = () => {
             </div>
             <div className="about right-slide-in">
                 <>
-                    <span className="headline">Software Engineer & Full-Stack Developer</span>
+                    <h2 className="headline">Software Engineer &amp; Full-Stack Developer</h2>
                     <br />
                     I build production web platforms with React, Node.js, Express.js, and PostgreSQL.
                     <br /><br />
